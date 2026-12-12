@@ -102,51 +102,74 @@ function cabinScene(ctx, intensity, timeSec) {
 }
 
 function snowmanScene(ctx, intensity, timeSec) {
-  const bob = Math.sin(timeSec * 2.4) * (1 + intensity * 4);
+  // One shared bob offset for the whole figure: parts that drift apart
+  // from each other read as broken, however small the gap.
+  const by = Math.sin(timeSec * 2.4) * (1 + intensity * 4);
   const white = '#fbf1c7';
-  ctx.beginPath();
-  ctx.ellipse(CX, GROUND_Y - 22 - bob * 0.2, 36, 26, 0, 0, Math.PI * 2);
+  const baseY = GROUND_Y - 6 + by;
+  const midY = baseY - 52;
+  const headY = baseY - 96;
   ctx.fillStyle = white;
+  ctx.beginPath();
+  ctx.arc(CX, baseY - 30, 34, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(CX, GROUND_Y - 62 - bob * 0.4, 27, 0, Math.PI * 2);
+  ctx.arc(CX, midY, 26, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(CX, GROUND_Y - 98 - bob * 0.5, 20, 0, Math.PI * 2);
+  ctx.arc(CX, headY, 20, 0, Math.PI * 2);
   ctx.fill();
-  // Stick arms.
+  // Stick arms, rooted inside the middle ball so they cannot detach.
   ctx.strokeStyle = '#6d4c2f';
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 4.5;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(CX - 22, GROUND_Y - 66);
-  ctx.lineTo(CX - 48, GROUND_Y - 84);
-  ctx.moveTo(CX - 40, GROUND_Y - 78);
-  ctx.lineTo(CX - 46, GROUND_Y - 90);
-  ctx.moveTo(CX + 22, GROUND_Y - 66);
-  ctx.lineTo(CX + 48, GROUND_Y - 84);
+  ctx.moveTo(CX - 18, midY + 2);
+  ctx.lineTo(CX - 50, midY - 16);
+  ctx.moveTo(CX - 42, midY - 10);
+  ctx.lineTo(CX - 50, midY - 22);
+  ctx.moveTo(CX - 42, midY - 11);
+  ctx.lineTo(CX - 54, midY - 14);
+  ctx.moveTo(CX + 18, midY + 2);
+  ctx.lineTo(CX + 50, midY - 16);
+  ctx.moveTo(CX + 42, midY - 10);
+  ctx.lineTo(CX + 50, midY - 22);
+  ctx.moveTo(CX + 42, midY - 11);
+  ctx.lineTo(CX + 54, midY - 14);
   ctx.stroke();
-  // Carrot nose and coal eyes, pointing right.
-  ctx.beginPath();
-  ctx.moveTo(CX + 14, GROUND_Y - 100 - bob * 0.5);
-  ctx.lineTo(CX + 38, GROUND_Y - 95 - bob * 0.5);
-  ctx.lineTo(CX + 14, GROUND_Y - 91 - bob * 0.5);
-  ctx.closePath();
-  ctx.fillStyle = '#fe8019';
-  ctx.fill();
-  ctx.fillStyle = '#3c3836';
-  for (const [dx, dy] of [[-5, -4], [5, -5]]) {
-    ctx.beginPath();
-    ctx.arc(CX + dx, GROUND_Y - 104 + dy - bob * 0.5, 2.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  // Scarf.
+  // Scarf: a full ring at the neck plus a red tail hanging on the chest.
   ctx.strokeStyle = '#fb4934';
   ctx.lineWidth = 9;
   ctx.beginPath();
-  ctx.arc(CX, GROUND_Y - 82 - bob * 0.5, 21, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.ellipse(CX, headY + 18, 20, 10, 0, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillRect(CX + 12, GROUND_Y - 78 - bob * 0.5, 10, 26);
+  ctx.save();
+  ctx.translate(CX + 15, headY + 20);
+  ctx.rotate(0.18);
+  ctx.fillStyle = '#fb4934';
+  ctx.beginPath();
+  ctx.roundRect(-6, 0, 12, 27, 5);
+  ctx.fill();
+  ctx.restore();
+  // Coal eyes, carrot nose pointing right, buttons down the middle ball.
+  ctx.fillStyle = '#3c3836';
+  for (const dx of [-6, 6]) {
+    ctx.beginPath();
+    ctx.arc(CX + dx, headY - 4, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (const dy of [-6, 6]) {
+    ctx.beginPath();
+    ctx.arc(CX, midY + dy, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.moveTo(CX + 12, headY - 1);
+  ctx.lineTo(CX + 38, headY + 4);
+  ctx.lineTo(CX + 12, headY + 9);
+  ctx.closePath();
+  ctx.fillStyle = '#fe8019';
+  ctx.fill();
 }
 
 function drawSnow(ctx, flakes, from, to) {
