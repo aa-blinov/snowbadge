@@ -23,7 +23,7 @@ Then open the local URL Vite prints (usually http://localhost:5173). The product
 ## What it does
 
 - **Reacts to real sound.** The microphone feeds a Web Audio analyser; the smoothed RMS level drives snowfall speed and turbulence, a rim glow around the glass, a gentle shake on loud hits, and scene details such as the cabin window light and chimney smoke.
-- **Synthetic test tone included.** A small holiday melody synthesized with WebAudio (triangle-wave bells through the same analyser) so the badge dances with no mic connected and no permission prompt needed.
+- **Synthetic test tone included.** Four holiday melodies synthesized with WebAudio (triangle-wave bells through the same analyser): pick Jingle Bells, «В лесу родилась ёлочка», Silent Night or We Wish You a Merry Christmas, so the badge dances with no mic connected and no permission prompt needed.
 - **Three scenes.** Pine forest with a twinkling star, cozy cabin with a lit window and rising smoke, and a snowman with carrot nose and scarf. Switchable live.
 - **Tune the reaction.** Sensitivity scales how much volume matters; snowfall density scales how many flakes are on stage. Both are sliders and apply immediately.
 - **Export for your README.** Download a transparent PNG frame at 240px or 480px, and copy a markdown snippet that embeds it. The exported PNG is a still of the live globe (the animation itself runs on this page and in any page that draws the same canvas scene).

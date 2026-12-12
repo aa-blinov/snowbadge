@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { mulberry32, createSnow, stepSnow, visibleCount } from '../src/lib/snow.js';
-import { computeRMS, smoothLevel, toIntensity, TEST_MELODY, melodyDurationSec } from '../src/lib/audio.js';
+import { computeRMS, smoothLevel, toIntensity, SONGS, songById, melodyDurationSec } from '../src/lib/audio.js';
 
 let passed = 0;
 function check(name, fn) {
@@ -78,11 +78,30 @@ check('toIntensity scales mic-quiet RMS into scene intensity', () => {
   assert.ok(toIntensity(0.1, 2) > toIntensity(0.1, 0.5), 'sensitivity knob works');
 });
 
-check('the test melody is a playable holiday phrase', () => {
-  assert.ok(TEST_MELODY.length >= 20);
-  assert.ok(TEST_MELODY.every(([freq]) => freq === 0 || (freq > 300 && freq < 1200)));
-  const secs = melodyDurationSec();
-  assert.ok(secs > 5 && secs < 30, `melody runs ${secs.toFixed(1)}s`);
+check('every song in the test-tone songbook is playable and loopable', () => {
+  assert.ok(SONGS.length >= 4, 'at least four songs');
+  assert.equal(new Set(SONGS.map((s) => s.id)).size, SONGS.length, 'ids unique');
+  for (const song of SONGS) {
+    assert.ok(song.title.length > 0);
+    assert.ok(song.bpm >= 60 && song.bpm <= 180, `${song.id} bpm ${song.bpm}`);
+    assert.ok(song.notes.length >= 20, `${song.id} has ${song.notes.length} notes`);
+    for (const [freq, beats] of song.notes) {
+      assert.ok(freq === 0 || (freq > 200 && freq < 1000), `${song.id} freq ${freq}`);
+      assert.ok(beats > 0 && beats <= 3, `${song.id} beats ${beats}`);
+    }
+    const secs = melodyDurationSec(song);
+    assert.ok(secs > 5 && secs < 90, `${song.id} runs ${secs.toFixed(1)}s`);
+  }
+});
+
+check('the songbook carries the verified melodies', () => {
+  assert.equal(songById('yolochka').title, 'V lesu rodilas yolochka');
+  assert.equal(songById('silent-night').notes.length, 47); // 46 melody notes + closing rest
+  assert.equal(songById('we-wish-you').notes.length, 53); // 52 melody notes + closing rest
+  assert.deepEqual(songById('silent-night').notes.slice(0, 4), [
+    [392, 1.5], [440, 0.5], [392, 1], [329.63, 3],
+  ]);
+  assert.equal(songById('missing'), SONGS[0], 'unknown id falls back to the first song');
 });
 
 console.log(`\nAll ${passed} checks passed.`);

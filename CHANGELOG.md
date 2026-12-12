@@ -4,6 +4,10 @@ All notable changes to SnowBadge. Versions are ordered newest first.
 
 ## [Unreleased]
 
+### Added
+
+- Test-tone song selector with four public-domain holiday melodies: Jingle Bells, V lesu rodilas yolochka, Silent Night and We Wish You a Merry Christmas. Switching songs while the tone plays restarts it from the top of the new melody.
+
 ## 0.1.0 (2026-12-12)
 
 ### Added

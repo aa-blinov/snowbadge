@@ -21,7 +21,7 @@ On this machine the sibling `golden-repo` directory is empty and the standard li
 | Path | What it is |
 | --- | --- |
 | `src/lib/snow.js` | Pure seeded snowfall simulation: flake field, integration step, density clamp. No DOM. |
-| `src/lib/audio.js` | Pure level math: RMS, asymmetric smoothing, sensitivity mapping, test-tone melody table. No DOM. |
+| `src/lib/audio.js` | Pure level math: RMS, asymmetric smoothing, sensitivity mapping, test-tone songbook (four public-domain holiday melodies as note tables). No DOM. |
 | `src/lib/globe.js` | Pure-with-inputs Canvas drawing: dome, base, three scenes, snow layers, level glow. One function, `drawGlobe`. |
 | `src/App.svelte` | The browser side: AudioContext graph (mic and test tone), animation loop, `@monos/ui` controls, PNG export, theme toggle. |
 | `src/app.css` | Kit styles import plus Tailwind directives and the theme-switch guard. |

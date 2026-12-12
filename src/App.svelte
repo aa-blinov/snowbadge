@@ -1,10 +1,10 @@
 <script>
-  import { Badge, Button, SegmentedControl, Slider, Toaster, toast } from '@monos/ui';
+  import { Badge, Button, SegmentedControl, SelectField, Slider, Toaster, toast } from '@monos/ui';
   import { Check, Copy, Download, Mic, Moon, Play, Square, Sun } from 'lucide-svelte';
   import { onDestroy, onMount } from 'svelte';
   import { GLOBE_SIZE, drawGlobe } from './lib/globe.js';
   import { createSnow, stepSnow, visibleCount } from './lib/snow.js';
-  import { TEST_BPM, TEST_MELODY, computeRMS, smoothLevel, toIntensity } from './lib/audio.js';
+  import { SONGS, computeRMS, smoothLevel, songById, toIntensity } from './lib/audio.js';
 
   const MODE_KEY = 'snowbadge:mode';
   const SNOW_TOTAL = 220;
@@ -34,6 +34,8 @@
   let snowfall = 70; // percent of the full field
   let exportSize = '480';
   let copiedMd = false;
+  let songId = 'jingle-bells';
+  const songOptions = SONGS.map((song) => ({ value: song.id, label: song.title }));
 
   const sceneOptions = [
     { value: 'pine', label: 'Pine' },
@@ -128,12 +130,13 @@
     toneGain = ctx.createGain();
     toneGain.gain.value = 0.9;
     toneGain.connect(ctx.destination);
-    const beatSec = 60 / TEST_BPM;
+    const song = songById(songId);
+    const beatSec = 60 / song.bpm;
     let index = 0;
     let nextAt = ctx.currentTime + 0.08;
     const schedule = () => {
       while (nextAt < ctx.currentTime + 0.35) {
-        const [freq, beats] = TEST_MELODY[index % TEST_MELODY.length];
+        const [freq, beats] = song.notes[index % song.notes.length];
         playToneNote(freq, nextAt, beats * beatSec);
         nextAt += beats * beatSec;
         index += 1;
@@ -142,6 +145,14 @@
     schedule();
     toneTimer = setInterval(schedule, 120);
     sourceKind = 'tone';
+  }
+
+  // Switching songs mid-play restarts the tone from the top of the new
+  // melody instead of splicing it into the middle of the old one.
+  function onSongChange() {
+    if (sourceKind !== 'tone') return;
+    stopAudio();
+    startTone();
   }
 
   function readLevel(dtSec) {
@@ -293,6 +304,9 @@
           Sing, clap or play music near the mic, or use the built-in test tone when no microphone is connected.
           Audio is analyzed locally in your browser and never uploaded or recorded.
         </p>
+        <div class="mt-3">
+          <SelectField label="Test-tone song" variant="boxed" size="sm" options={songOptions} bind:value={songId} on:change={onSongChange} />
+        </div>
         <div class="mt-3 flex flex-wrap gap-2">
           <Button variant="primary" size="sm" on:click={startMic} disabled={sourceKind === 'mic'}>
             <Mic class="h-3.5 w-3.5" />

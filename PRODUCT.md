@@ -27,7 +27,7 @@ The user opens the hosted page, presses Play test tone (or grants the microphone
 Confirmed capabilities:
 
 - Animated Canvas snow globe (480-unit scene rendered at 720 internally) with falling, swaying, wrapping snowflakes.
-- Audio reaction from two sources: microphone via getUserMedia into an analyser, and a synthesized test-tone melody through the same analyser.
+- Audio reaction from two sources: microphone via getUserMedia into an analyser, and a choice of four synthesized holiday melodies (test tone) through the same analyser.
 - Smoothed level drives snowfall speed and turbulence, rim glow, a subtle shake, star twinkle, cabin window glow and smoke.
 - Three scenes: pine forest, cabin, snowman.
 - Sensitivity and snowfall density sliders; live audio level meter; source status badge.

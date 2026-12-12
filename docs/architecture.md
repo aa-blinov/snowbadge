@@ -6,7 +6,7 @@ SnowBadge splits into a pure simulation and drawing layer that Node can test, an
 
 `snow.js` owns the weather. `createSnow` lays a fixed field of flakes from a seeded generator, so every load starts from the same sky and the tests can assert exact behavior. `stepSnow` integrates positions: fall speed grows with intensity, sideways sway grows faster, and flakes wrap at the bottom with a fresh x from a cheap recurrence. The density slider only chooses how many of the field are drawn (`visibleCount`); simulating the full field always costs the same and keeps the visible subset stable when density changes.
 
-`audio.js` owns the signal math. `computeRMS` reduces analyser samples to a level, `toIntensity` applies the sensitivity knob, and `smoothLevel` smooths asymmetrically (about 60ms attack, 450ms release by default): hits register immediately, silence decays gently, and the globe never strobes. The test tone melody lives here too, as data: frequencies and beat lengths for a short public-domain holiday phrase, looped by the shell.
+`audio.js` owns the signal math. `computeRMS` reduces analyser samples to a level, `toIntensity` applies the sensitivity knob, and `smoothLevel` smooths asymmetrically (about 60ms attack, 450ms release by default): hits register immediately, silence decays gently, and the globe never strobes. The test-tone songbook lives here too, as data: four public-domain holiday melodies (Jingle Bells, the yolochka song, Silent Night, We Wish You a Merry Christmas) as frequency and beat tables verified against published letter-note sources, looped by the shell. Switching songs mid-play restarts the tone from the top of the new melody.
 
 ## The drawing
 
