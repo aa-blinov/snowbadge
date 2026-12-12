@@ -307,20 +307,20 @@
         <div class="mt-3">
           <SelectField label="Test-tone song" variant="boxed" size="sm" options={songOptions} bind:value={songId} on:change={onSongChange} />
         </div>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <Button variant="primary" size="sm" on:click={startMic} disabled={sourceKind === 'mic'}>
+        <div class="mt-3 flex gap-2">
+          <Button variant="primary" size="sm" class="flex-1" on:click={startMic} disabled={sourceKind === 'mic'}>
             <Mic class="h-3.5 w-3.5" />
             <span>Use microphone</span>
           </Button>
-          <Button variant="secondary" size="sm" on:click={startTone} disabled={sourceKind === 'tone'}>
+          <Button variant="secondary" size="sm" class="flex-1" on:click={startTone} disabled={sourceKind === 'tone'}>
             <Play class="h-3.5 w-3.5" />
             <span>Play test tone</span>
           </Button>
-          <Button variant="danger" size="sm" on:click={stopAudio} disabled={!sourceKind}>
-            <Square class="h-3.5 w-3.5" />
-            <span>Stop</span>
-          </Button>
         </div>
+        <Button variant="danger" size="sm" full class="mt-2" on:click={stopAudio} disabled={!sourceKind}>
+          <Square class="h-3.5 w-3.5" />
+          <span>Stop</span>
+        </Button>
         <div class="mt-4 space-y-3">
           <Slider label="Sensitivity" bind:value={sensitivity} min={0.2} max={3} step={0.1} format={(v) => `${v.toFixed(1)}x`} />
           <Slider label="Snowfall" bind:value={snowfall} min={0} max={100} step={5} format={(v) => `${v}%`} />
@@ -340,21 +340,21 @@
           Download a transparent PNG frame at the size you want to ship, then paste the markdown snippet.
           The PNG is a still of the live globe; the animation itself runs here and in any page that embeds the canvas.
         </p>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
+        <div class="mt-3 flex items-center gap-2">
           <SegmentedControl options={sizeOptions} bind:value={exportSize} label="Export size" size="sm" />
-          <Button variant="primary" size="sm" on:click={downloadPng}>
+          <Button variant="primary" size="sm" class="flex-1" on:click={downloadPng}>
             <Download class="h-3.5 w-3.5" />
             <span>Download PNG</span>
           </Button>
-          <Button variant="secondary" size="sm" on:click={copyMarkdown}>
-            {#if copiedMd}
-              <Check class="h-3.5 w-3.5" />
-            {:else}
-              <Copy class="h-3.5 w-3.5" />
-            {/if}
-            <span>{copiedMd ? 'Copied' : 'Copy markdown'}</span>
-          </Button>
         </div>
+        <Button variant="secondary" size="sm" full class="mt-2" on:click={copyMarkdown}>
+          {#if copiedMd}
+            <Check class="h-3.5 w-3.5" />
+          {:else}
+            <Copy class="h-3.5 w-3.5" />
+          {/if}
+          <span>{copiedMd ? 'Copied' : 'Copy markdown'}</span>
+        </Button>
       </section>
     </aside>
   </main>
