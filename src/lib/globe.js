@@ -106,67 +106,70 @@ function snowmanScene(ctx, intensity, timeSec) {
   // from each other read as broken, however small the gap.
   const by = Math.sin(timeSec * 2.4) * (1 + intensity * 4);
   const white = '#fbf1c7';
-  const baseY = GROUND_Y - 6 + by;
-  const midY = baseY - 52;
-  const headY = baseY - 96;
+  const baseY = GROUND_Y - 4 + by;
+  const midY = baseY - 64;
+  const headY = baseY - 118;
+  const neckY = headY + 23;
   ctx.fillStyle = white;
   ctx.beginPath();
-  ctx.arc(CX, baseY - 30, 34, 0, Math.PI * 2);
+  ctx.arc(CX, baseY - 38, 41, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(CX, midY, 26, 0, Math.PI * 2);
+  ctx.arc(CX, midY, 31, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(CX, headY, 20, 0, Math.PI * 2);
+  ctx.arc(CX, headY, 23, 0, Math.PI * 2);
   ctx.fill();
   // Stick arms, rooted inside the middle ball so they cannot detach.
   ctx.strokeStyle = '#6d4c2f';
-  ctx.lineWidth = 4.5;
+  ctx.lineWidth = 3.5;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(CX - 18, midY + 2);
-  ctx.lineTo(CX - 50, midY - 16);
-  ctx.moveTo(CX - 42, midY - 10);
-  ctx.lineTo(CX - 50, midY - 22);
-  ctx.moveTo(CX - 42, midY - 11);
-  ctx.lineTo(CX - 54, midY - 14);
-  ctx.moveTo(CX + 18, midY + 2);
-  ctx.lineTo(CX + 50, midY - 16);
-  ctx.moveTo(CX + 42, midY - 10);
-  ctx.lineTo(CX + 50, midY - 22);
-  ctx.moveTo(CX + 42, midY - 11);
-  ctx.lineTo(CX + 54, midY - 14);
+  ctx.moveTo(CX - 20, midY + 2);
+  ctx.lineTo(CX - 56, midY - 18);
+  ctx.moveTo(CX - 47, midY - 12);
+  ctx.lineTo(CX - 54, midY - 24);
+  ctx.moveTo(CX - 48, midY - 13);
+  ctx.lineTo(CX - 60, midY - 15);
+  ctx.moveTo(CX + 20, midY + 2);
+  ctx.lineTo(CX + 56, midY - 18);
+  ctx.moveTo(CX + 47, midY - 12);
+  ctx.lineTo(CX + 54, midY - 24);
+  ctx.moveTo(CX + 48, midY - 13);
+  ctx.lineTo(CX + 60, midY - 15);
   ctx.stroke();
-  // Scarf: a full ring at the neck plus a red tail hanging on the chest.
-  ctx.strokeStyle = '#fb4934';
-  ctx.lineWidth = 9;
-  ctx.beginPath();
-  ctx.ellipse(CX, headY + 18, 20, 10, 0, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.save();
-  ctx.translate(CX + 15, headY + 20);
-  ctx.rotate(0.18);
+  // Scarf: a filled band at the neck seam (a stroked ring leaves a hole
+  // at the seam that reads as a mouth), clear of the face, plus a red
+  // tail hanging on the chest, clear of the buttons.
   ctx.fillStyle = '#fb4934';
   ctx.beginPath();
-  ctx.roundRect(-6, 0, 12, 27, 5);
+  ctx.ellipse(CX, neckY, 20, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.save();
+  ctx.translate(CX + 16, neckY + 4);
+  ctx.rotate(0.15);
+  ctx.fillStyle = '#fb4934';
+  ctx.beginPath();
+  ctx.roundRect(-5, 0, 11, 24, 5);
   ctx.fill();
   ctx.restore();
-  // Coal eyes, carrot nose pointing right, buttons down the middle ball.
+  // Coal eyes high on the head, carrot between them and the scarf,
+  // buttons down the middle ball below the tail.
   ctx.fillStyle = '#3c3836';
-  for (const dx of [-6, 6]) {
+  for (const dx of [-7, 7]) {
     ctx.beginPath();
-    ctx.arc(CX + dx, headY - 4, 2.4, 0, Math.PI * 2);
+    ctx.arc(CX + dx, headY - 6, 2.6, 0, Math.PI * 2);
     ctx.fill();
   }
-  for (const dy of [-6, 6]) {
+  for (const dy of [10, 22]) {
     ctx.beginPath();
-    ctx.arc(CX, midY + dy, 2.6, 0, Math.PI * 2);
+    ctx.arc(CX, midY + dy, 2.8, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.beginPath();
-  ctx.moveTo(CX + 12, headY - 1);
-  ctx.lineTo(CX + 38, headY + 4);
-  ctx.lineTo(CX + 12, headY + 9);
+  ctx.moveTo(CX + 13, headY - 3);
+  ctx.lineTo(CX + 36, headY + 2);
+  ctx.lineTo(CX + 13, headY + 7);
   ctx.closePath();
   ctx.fillStyle = '#fe8019';
   ctx.fill();
