@@ -1,0 +1,33 @@
+{
+  "name": "snowbadge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated snow-globe badge for READMEs: a miniature Canvas globe that reacts smoothly to microphone or WebAudio volume, with a synthetic test tone when no mic is connected.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./jsconfig.json",
+    "test": "node tests/snowbadge.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@monos/ui": "github:aa-blinov/monos-ui",
+    "lucide-svelte": "^0.302.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "svelte": "^4.2.19",
+    "svelte-check": "^4.0.0",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
